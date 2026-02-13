@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            background-color: #fff5f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden; 
+        }
+
+        /* Homepage Elements */
+        .main-gif {
+            width: 280px; 
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center; 
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #d81b60;
+            border: 2px solid #d81b60;
+            position: absolute;
+        }
+
+        /* Success Screen corner Images */
+        .corner-img {
+            position: fixed;
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border: 6px solid white;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: appear 0.8s ease-out forwards;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .top-left { top: 20px; left: 20px; transform: rotate(-10deg); }
+        .top-right { top: 20px; right: 20px; transform: rotate(10deg); }
+        .bottom-left { bottom: 20px; left: 20px; transform: rotate(5deg); }
+        .bottom-right { bottom: 20px; right: 20px; transform: rotate(-8deg); }
+
+        @keyframes appear {
+            from { transform: scale(0.5); opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: #ff4081;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 3s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .success-message {
+            color: #d81b60;
+            font-size: 2.5rem;
+            max-width: 80%;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="content">
+        <img src="https://i.pinimg.com/originals/c3/40/e4/c340e41de2b8c6f4f6997a2343723984.gif" alt="Cute Bears" class="main-gif">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="accept()">Yes</button>
+            <button id="noBtn" onmouseover="runAway()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function runAway() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 3000);
+        }
+
+        function accept() {
+            // Start heart shower
+            setInterval(createHeart, 200);
+
+            document.body.innerHTML = `
+                <img src="image/Ana.jpeg" class="corner-img top-left">
+                <img src="image/Ana 1.jpeg" class="corner-img top-right">
+                <img src="image/Ana 2.jpeg" class="corner-img bottom-left">
+                <img src="image/Ana 3.jpeg" class="corner-img bottom-right">
+
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh;">
+                    <div style="font-size: 80px; z-index: 10;">🥰</div>
+                    <h1 class="success-message">yeayyyy thank you juliana,</h1>
+                    <h1 class="success-message">I love you very veryyyy muchhhhh muahhhh ❤️</h1>
+                </div>
+            `;
+            document.body.style.backgroundColor = "#ffebee";
+        }
+    </script>
+
+</body>
+</html>
